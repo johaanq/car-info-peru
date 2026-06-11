@@ -1,65 +1,83 @@
-import Image from "next/image";
+import { VehicleSearch } from "@/components/VehicleSearch";
+
+const COVERAGE = [
+  { label: "SOAT", detail: "Estado, vigencia y aseguradora (Factiliza o SBS)." },
+  {
+    label: "Vehículo",
+    detail: "Marca, modelo, serie, motor y color (SUNARP oficial).",
+  },
+  {
+    label: "Circulación",
+    detail: "Estado registral y anotaciones (SUNARP oficial).",
+  },
+  {
+    label: "CITV",
+    detail: "Revisión técnica: enlace al portal MTC (sin API pública).",
+  },
+] as const;
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-[var(--background)]">
+      <header className="border-b border-neutral-300 bg-white">
+        <div className="mx-auto flex max-w-6xl items-baseline justify-between gap-4 px-5 py-4 sm:px-8">
+          <div>
+            <p className="font-[family-name:var(--font-outfit)] text-sm font-medium text-neutral-500">
+              CarInfo Perú
+            </p>
+            <h1 className="font-[family-name:var(--font-outfit)] text-2xl font-semibold text-neutral-900">
+              Consulta vehicular
+            </h1>
+          </div>
+          <p className="hidden text-right text-sm text-neutral-500 sm:block">
+            Consultas repetidas usan caché local
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:items-start">
+          <section>
+            <h2 className="font-[family-name:var(--font-outfit)] text-3xl font-semibold leading-tight text-neutral-900 sm:text-4xl">
+              Consulta el estado de un vehículo por placa
+            </h2>
+            <p className="mt-4 max-w-lg text-base leading-7 text-neutral-600">
+              Consulta directa a SUNARP con captcha oficial (Turnstile). El SOAT
+              puede venir de Factiliza si configuras token; CITV sigue en el
+              portal del MTC.
+            </p>
+
+            <dl className="mt-8 divide-y divide-neutral-300 border-y border-neutral-300">
+              {COVERAGE.map((item) => (
+                <div key={item.label} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]">
+                  <dt className="text-sm font-medium text-neutral-900">
+                    {item.label}
+                  </dt>
+                  <dd className="text-sm text-neutral-600">{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="border border-neutral-300 bg-white p-5 sm:p-6">
+            <h3 className="font-[family-name:var(--font-outfit)] text-lg font-semibold text-neutral-900">
+              Buscar placa
+            </h3>
+            <p className="mt-1 text-sm text-neutral-500">
+              5 a 7 caracteres, sin guiones
+            </p>
+            <div className="mt-5">
+              <VehicleSearch />
+            </div>
+          </section>
         </div>
       </main>
+
+      <footer className="mt-auto border-t border-neutral-300 bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-4 text-sm text-neutral-500 sm:px-8">
+          Información referencial. Fuentes oficiales: SBS, MTC, SUNARP.
+        </div>
+      </footer>
     </div>
   );
 }
